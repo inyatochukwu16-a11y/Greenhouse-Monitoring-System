@@ -50,7 +50,8 @@ The tests focus on:
 
 - The ESP32 successfully read analog values from the LDR through GPIO 34.
 - Recorded light readings ranged from 631 to 976 ADC units.
-- Variations in ADC readings indicated changes in the light level detected by the LDR. The readings were not converted into lux.
+- Variations in ADC readings indicated changes in the light level detected by the LDR.
+- The readings were not converted into lux.
 
 ### 3.3 PIR Motion Sensor
 
@@ -70,12 +71,17 @@ The tests focus on:
 
 - The ESP32 successfully connected to a mobile hotspot.
 - The device obtained an IP address.
-- The web dashboard was accessible through the ESP32's IP address.
+- Wi-Fi connection status returned `WL_CONNECTED` (3).
+- Automatic reconnection logic was implemented.
+- Sensor monitoring continued during Wi-Fi connection interruptions.
 
 ### 4.3 Web Dashboard
 
 - The ESP32 provided sensor information through a web endpoint.
-- A `/sensor` route returned sensor readings in JSON format.
+- The `/sensor` route returned sensor readings in JSON format.
+- The main dashboard was accessible through the ESP32's IP address.
+- The dashboard was successfully opened on a computer connected to the same mobile hotspot.
+- Live sensor readings were successfully displayed.
 
 ### 4.4 Serial Communication and Python Data Logging
 
@@ -132,11 +138,30 @@ The project produced:
 5. Develop a more comprehensive monitoring dashboard.
 6. Explore machine learning for environmental prediction and intelligent automation.
 
-## 7. Conclusion
+## 7. Final Wi-Fi and Dashboard Verification
 
-The testing phase demonstrated the integration of the ESP32, environmental sensors, Wi-Fi connectivity, automated lighting logic, and Python-based data collection.
+A final connectivity test was conducted using a different mobile hotspot.
+
+The following results were observed:
+
+- ESP32 successfully detected the hotspot.
+- ESP32 connected to the wireless access point.
+- An IP address was successfully assigned: `10.70.223.102`.
+- Wi-Fi status code: `3 (WL_CONNECTED)`.
+- Sensor readings continued updating through the Serial Monitor.
+- The web dashboard was successfully accessed from a computer connected to the same hotspot.
+
+These results confirmed successful wireless communication and browser-based monitoring.
+
+Note: The IP address was dynamically assigned and may change during subsequent connections.
+
+## 8. Conclusion
+
+The testing phase demonstrated the integration of the ESP32, environmental sensors, Wi-Fi connectivity, automated lighting logic, web-based monitoring, and Python-based data collection.
 
 The system successfully collected and stored sensor readings, which were subsequently analyzed and visualized using Python.
+
+Wi-Fi connectivity and web dashboard accessibility were also successfully verified using a different mobile hotspot.
 
 Although some components require further validation, particularly the PIR motion sensor, the project establishes a practical foundation for IoT-based environmental monitoring.
 
